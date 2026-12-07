@@ -258,6 +258,20 @@ not for cross-track sequencing):
   module ABI, and an FFT); consumed by horde as one FX-rack module (its
   spin-up notice in their tree). Registered per brief `mangle-001`;
   `registry.json` sees it by the immediate-children rule.
+- **Holystone** (`~/Documents/Claude/Holystone/`; PRIVATE,
+  github.com/Julian-B-Smith/Holystone, main pushed 2026-12-07 and its first
+  CI run green; README: `~/Documents/Claude/Holystone/README.md`) is an agent/AI-tooling
+  engine. Its bundled GUI is one client of an in-process TypeScript API
+  (Node >= 23.6, zero dependencies), and any other service can replace the
+  GUI by calling that same API. Deterministic code owns scheduling,
+  validation, state and metrics; models never sit in those paths. Spun up
+  2026-12-07 via /spinup on kit 2.10.0 (survey by poll, manifest ratified by
+  poll the same day). Rung 1. Both provider and consumer: Rhumb, possibly
+  Prima Materia, autonomous, dispatch, distillery and planned projects. The
+  seams are not named yet (its ROADMAP OQ-2), so no intake briefs have been
+  filed in either direction. Registered at the spin-up session's request
+  (ONBOARDING Part 2 step 8), with the human's approval, no brief filed;
+  `registry.json` sees it by the immediate-children rule.
 - **opportunity-scanner** (`~/Documents/Claude/opportunity-scanner/`,
   no remote yet — local-only) — marketplace-surface scanner: a Markdown+YAML
   registry/signals/trials corpus as the durable product, with disposable
