@@ -751,3 +751,73 @@ unless marked (primary).
 - EU Digital Omnibus — https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/ , https://www.technology.org/2026/10/13/eu-ai-act-deadlines-after-the-digital-omnibus-what-applies-from-december-2026-to-august-2028/
 - Model-release aggregators (unverified) — https://www.clone-systems.com/blog/new-ai-models-november-2026-release-guide-and-security , https://www.nocode.mba/ai-release-tracker , https://mistral.ai/news/mistral-large-4/ , https://pandaily.com/meituan-longcat-2-5-official-release-1-6t-native-multimodal-long-horizon-agentic-coding-w4a4
 - arXiv:2609.03884, 2608.25776, 2608.06862 — titles only
+
+## 2026-12-10 — Landscape audit (monthly, sixth run)
+
+Report: [proposals/2026-12-10.proposal.md](proposals/2026-12-10.proposal.md).
+Six fan-out agents scoped to "what changed since 2026-11-10." arxiv.org,
+alphaxiv.org, openai.com, cdn.openai.com, developers.openai.com, dev.to,
+technologyreview.com and ised-isde.canada.ca failed DNS. Entries are
+search-snippet-sourced unless marked (primary).
+
+**Multi-agent coordination:**
+- Claude Code changelog, docs mirror (primary, 2.1.334–2.1.341) — https://code.claude.com/docs/en/changelog
+- OpenAI/Cursor coordinator agents (dates conflict) — https://thenewstack.io/openai-cursor-coordinator-agents/
+- Claude Code "Code Mode" 2.1.326 claim (unverified) — https://www.remio.ai/post/claude-code-v2-1-326-adds-code-mode-for-teams
+- Weekly roundup Nov 9–15 — https://www.joinnextdev.com/blog/ai-tools-weekly-claude-codes-agent-era-arrives-4-more-updates
+- GitHub Universe / Copilot Projects (pre-window) — https://www.infoworld.com/article/4242710/github-bets-on-multi-agent-software-development-with-copilot-overhaul.html
+- Mergify State of Merge Queues 2026 (pre-window) — https://mergify.com/blog/state-of-merge-queues-2026
+- Thoughtworks Radar, team of coding agents (pre-window) — https://www.thoughtworks.com/en-gb/radar/techniques/team-of-coding-agents
+- Orchestration topology (pre-window) — https://dev.to/terminalblog/orchestration-topology-is-the-new-bottleneck-in-agentic-coding-487g
+- Merge queues built for humans — https://julien.danjou.info/blog/merge-queues-built-for-humans/
+- arXiv:2607.04697 (agent PRs on GitHub) — blocked, title only
+
+**Agent memory & knowledge loops:**
+- Re-consulted: Claude Code memory docs (primary) — https://code.claude.com/docs/en/memory
+- Auto Dream (unverified) — https://dev.to/muhammad_moeed/claude-code-dreaming-what-dream-actually-does-for-your-memory-4dhg , https://finisky.github.io/en/claude-code-auto-dream , https://dev.to/akari_iku/does-claude-code-need-sleep-inside-the-unreleased-auto-dream-feature-2n7m , https://mindstudio.ai/blog/what-is-claude-code-autodream-memory-consolidation
+- Managed Agents dreaming (pre-window) — https://thenewstack.io/anthropic-agent-memory-dreaming/ , https://mindstudio.ai/blog/what-is-claude-dreaming-anthropic-managed-agents , https://claude.com/code-with-claude/session/sf-memory-and-dreaming-for-self-learning-agents
+- Copilot memory — https://github.blog/2026-01-09-building-an-agentic-memory-system-for-github-copilot , https://itnext.io/github-copilot-memory-dreaming-code-search-9e16e1492bba , https://getunblocked.com/blog/github-agent-memory-only-knows-github/
+- Codex memories (docs blocked) — https://developers.openai.com/codex/memories , https://learn.chatgpt.com/docs/customization/memories , https://mem0.ai/library/coding-agents/how-memory-works-in-codex-cli , https://github.com/openai/codex/discussions/12567
+- Cursor (negative) — https://flaviocopes.com/ai-glossary/agent-memory/
+- arXiv:2606.12703, 2606.04329, 2606.22030, 2607.29167, 2608.21230, 2609.22818, 2611.36401, 2604.16548, 2606.05743 — search listings only
+
+**Governance, halting, agentic safety:**
+- OpenAI misalignment report, monitor suppression (primary URL, blocked) — https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/ (mirror https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)
+- OpenAI auto-review of agent actions (title only) — https://openai.com/safety-alignment/auto-review/
+- OpenAI layered monitoring (Oct 29) — https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment , https://model-spec.openai.com/2026-10-29.html , https://alignment.openai.com/how-we-detect-frontier-model-misalignment
+- GPT-6 Astra system card — https://deploymentsafety.openai.com/gpt-6-astra
+- OpenAI/Hugging Face incident (Aug 26, pre-window) — https://openai.com/index/hugging-face-incident-and-the-road-ahead/ , https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf , https://huggingface.co/blog/agent-intrusion-technical-timeline , https://www.axios.com/2026/08/26/openai-hugging-face-technical-report-ai-hack
+- Canadian AISI agent-containment guidelines (~Nov 30) — https://www.ised-isde.canada.ca/site/ised/en/node/1274 , https://ised-isde.canada.ca/site/ised/sites/default/files/documents/AI-CAIS-Report-en.pdf , https://digitalpolicyalert.org/event/46292-innovation-science-and-economic-development-canada-adopted-technical-guidelines-for-ai-agent-containment-including-cybersecurity-measures , https://educationnewscanada.com/article/organization/14884/1231992/U-of-T-and-Vector-researchers-develop-guidance-on-AI-agent-containment-for-Canada-s-national-AI-safety-institute.htm
+- UK NCSC agentic AI cyber risk (pre-window) — https://ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai
+- Kill switch vs containment (analyst / practitioner) — https://futurumgroup.com/wp-content/uploads/2026/11/Agent-Security_-The-Kill-Switch-Is-Not-a-Containment-Strategy_AIOFM202610.pdf , https://thehackernews.com/2026/11/when-ai-agent-goes-wrong-can-you-stop-it.html , https://cloudsecurityalliance.org/articles/the-agent-kill-switch-is-no-longer-optional , https://forkast.news/openai-published-the-rules-for-its-agents-and-the-alarms-that-watch-them/
+- UK AISI (undated) — https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors , https://aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities
+- DeepMind FSF (date conflict) — https://deepmind.google/blog/strengthening-our-frontier-safety-framework/
+- OpenAI Preparedness cyber threshold (pre-window) — https://www.eweek.com/news/openai-ai-safety-preparedness-framework-cyber/
+- Background — https://www.anthropic.com/research/agentic-misalignment , https://metr.org/safety-security-framework-diff-nov-2025.pdf , https://arxiv.org/html/2512.01166v3
+
+**Verification & CI-as-arbiter:**
+- Gate weakening via exclusion list — https://github.com/Chemsorly/coding-agent-automation/issues/3584
+- Test-weakening rates / testwashing — https://dev.to/chrisships/coding-agents-weaken-tests-about-as-rarely-as-people-do-513 (blocked) , https://skylos.dev/blog/testwashing-coding-agents-delete-tests , https://github.com/duriantaco/skylos , https://dev.to/iliyaoblakov/what-my-review-gate-does-about-weakened-or-deleted-tests-f4h , https://agihunt.info/en/p/1a204889ee3ebb468557e77af08 , https://medium.com/@anhaia.gabriel/8-ways-a-coding-agent-makes-tests-pass-without-fixing-the-bug-f02892749e4b
+- Reviewer independence — https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.75/LIPIcs.ESEM.2026.75.pdf , https://www.augmentcode.com/guides/adversarial-code-review , https://dev.to/ohugonnot/no-agent-grades-its-own-homework-8lb
+- Re-consulted: OpenAI SWE-bench Verified retirement — https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+- Eval infra-noise (secondary) — https://www.zhichengzhong.com/blog/AIAgent/2026-04-14-Demystifying_evals_for_AI_agents
+- Other — https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents , https://news.sulat.com/2026/12/07/anthropic-engineering-blog/
+- arXiv:2611.24491, 2511.21654, 2605.21384, 2605.02964, 2605.12673, 2603.11337, 2505.20411, 2605.22175, 2607.23002, 2602.08146, 2603.23443, 2606.20093, 2606.17099, 2609.35841 (anomalous ID) — snippets only
+
+**Context engineering & harness design:**
+- Re-consulted: Claude Code CHANGELOG (primary, ~200k chars; 2.1.331–2.1.341) — https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+- Subagents docs (primary; SUBAGENT_MODEL_FORCE confirmed) — https://code.claude.com/docs/en/sub-agents.md
+- Model configuration docs (primary) — https://code.claude.com/docs/en/model-config.md
+- Re-consulted: subagent model-force third-party — https://claudelog.com/faqs/what-is-subagent-model-force-in-claude-code/ , https://claudeissues.com/issue/91160-claude-code-subagent-model-acts-as-hard-override-ignores-agent-frontmatter-model , https://claudeissues.com/issue/10993-docs-behaviour-of-subagent-model-selection-and-effect-of-claude-code-subagent-mo
+- Anthropic posts (background) — https://www.anthropic.com/research/effective-context-engineering-for-ai-agents , https://anthropic.com/engineering/harness-design-long-running-apps , https://claude.com/de/blog/harnessing-claudes-intelligence
+- Context-file studies (background) — https://arxiv.org/html/2602.11988v1 , https://iclr.cc/virtual/2026/10018749 , https://arxiv.org/pdf/2607.27250 , re-consulted https://aclanthology.org/2026.realm-1.5/ , https://arxiv.org/html/2601.20404v2 , https://arxiv.org/html/2602.07962
+- Codex releases — https://www.havoptic.com/releases/openai-codex/2026/11 , https://developers.openai.com/codex/changelog (no content) , https://learn.chatgpt.com/docs/changelog
+
+**Open scope (models, standards, supply chain, regulation):**
+- Re-consulted: Anthropic news page (primary) — https://www.anthropic.com/news
+- METR time horizons — https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-AI-just-got-a-major-update/ (blocked) , https://metr.org/time-horizons/ , https://metr.org/blog/2026-1-29-time-horizon-1-1
+- MCP — https://modelcontextprotocol.io/specification/latest/changelog , https://blog.modelcontextprotocol.io/posts/2026-07-28/ , https://microsoft.github.io/mcp-azure-security-guide/whats-new/ , https://claude.com/fr/blog/bringing-mcp-2026-07-28-to-claude
+- Agentic AI Foundation — https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+- Model coverage (secondary) — https://venturebeat.com/ai/anthropic-brings-mythos-to-the-masses-with-claude-fable-5-its-most-powerful-generally-available-model-ever/ , https://www.axios.com/2026/07/24/anthropic-releases-new-model-opus-5 , https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/09/22/anthropic-unveils-claude-opus-55/ , https://techcrunch.com/2026/05/28/anthropic-releases-opus-4-8-with-new-dynamic-workflow-tool/ , https://buttondown.com/ai-tldr/archive/aitldr-daily-digest-november-19-2026/ , https://aitoolsrecap.com/Blog/ai-news-november-23-2026 , https://steamdb.com/en/ai/gemini-4-neon-coding-claims
+- EU Digital Omnibus — https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes , https://www.gibsondunn.com/eu-ai-act-omnibus-agreement , https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/The-Digital-AI-Omnibus-Proposed-deferral-of-high-risk-AI-obligations-under-the-AI-Act
+- Coding-agent supply chain — https://labs.cloudsecurityalliance.org/research/csa-research-note-dprk-promptmink-ai-coding-agent-malware-20/ , https://www.sonarsource.com/ko/blog/mini-shai-hulud-targets-ai-coding-agents/ , https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package , https://www.infoworld.com/article/4167479/supply-chain-attacks-take-aim-at-your-ai-coding-agents-2.html
