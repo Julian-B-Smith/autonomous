@@ -237,6 +237,39 @@ history; supersede with a new numbered entry.
     commit message that says the tip was rewritten; it was not, and this entry
     is the correction of record. Peers told the same thing have been corrected
     directly.
+110. **Harness pruning and change audit are filed as a proposal, and nothing
+    is applied yet** (2026-12-15, the human's brief of 2026-12-12; the
+    resident's review; filed on the human's "go for it", and the PR is the
+    human's gate). The brief asks for two things: prune the doctrine to what
+    still earns its place on the current model, and measure every harness
+    change before and after. It is filed as
+    `research/proposals/2026-12-12-harness-pruning.proposal.md`, with a
+    ROADMAP track (H0–H4). **The review corrected:**
+    - its claim that the doctrine has no deletion path (it has a tenet, a
+      9000-character budget enforced by `./verify` and a DELETIONS section
+      in every landscape audit; the real gap is that nothing re-tests rules
+      when the model changes);
+    - its booster hunt, which finds none in the doctrine files or the global
+      CLAUDE.md;
+    - `/breakdown`, which already caps its survey at three prompts;
+    - two built-in audit commands that may not exist, which are now
+      confirmed first or dropped;
+    - a problem-report tool writing agent text into the deterministic
+      algedonic channel (Decision 47), now given its own channel.
+
+    **Changed in the design:** the replay set is the primary evidence and
+    week-by-week alternation is secondary, because weeks differ in task mix,
+    model version and the human's own learning. "Equal" now needs an
+    equivalence margin declared in advance. Each change declares a token cap.
+    Blind judging is limited to changes that affect outputs. **Chosen over**
+    committing the brief as written: it named a person and placed personal
+    metrics in this public repo. Ratings, transcript-derived signals and
+    blind preferences now live in a private store. **Not decided** (open
+    questions in the proposal): which projects collect first; whether the
+    rating replaces a `/breakdown` prompt or the cap rises; where the
+    metrics store lives; which tasks form the replay set; which reviewer and
+    which organ-fleet project the brief means.
+    ruled-by: human (2026-12-15, "go for it"; the open questions remain theirs)
 108. **The counterpart discharge prefers `seq:` over dates** (2026-11-01, the
     integrator, answering horde brief hypersaw-019; the PR is the human's
     gate). Decision 106's guard compared dates, against INTEGRATIONS' rule that

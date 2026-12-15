@@ -356,6 +356,31 @@ the kit-v2 retrofit path for the 42-project roster). Next kit items: the
 STATUS writer (`write-status` + hook wiring), the survey→manifest
 scaffolder, first profiles.
 
+## Parallel track — Harness pruning and change audit (proposed)
+
+Proposal: `research/proposals/2026-12-12-harness-pruning.proposal.md`
+(Decision 110). Prune the doctrine to what still earns its place on the
+current model, and measure every harness change before and after. **Status:
+not started.** H0 waits on the proposal's open questions 1–3 (which projects
+collect first, the `/breakdown` survey cap, and where the private metrics
+store lives).
+
+- **H0 — Baseline.** The session rating and automatic signals start
+  collecting. *Gate: at least 1 week of baseline on two active projects;
+  no personal data in this repo.*
+- **H1 — Rule inventory.** Every rule gets an ID and a bucket (boundary,
+  human-facing, model patch). Read-only. *Gate: the inventory covers every
+  file in scope, and each kept rule names its reason or its reader.*
+- **H2 — Replay set.** 8–12 past tasks frozen with acceptance criteria.
+  *Gate: each one runs in a worktree against the current harness and passes
+  its criteria.*
+- **H3 — First measured change.** The pruned-doctrine diff becomes CHG-001,
+  with declared thresholds, an equivalence margin and a token cap; the blind
+  judging page and the dashboard come with it. *Gate: CHG-001 reaches a
+  verdict by the declared rule; the doctrine diff merges only on "keep".*
+- **H4 — Structural proposals.** The proposal's Task 2 items, each measured
+  as its own change. *Gate: per change, as declared in its ledger entry.*
+
 ## Target consumers / applications
 
 - The user's first target project (shape TBD — organ count and CI choices to
