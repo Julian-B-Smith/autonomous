@@ -358,15 +358,16 @@ forever. In autonomous operation, REFLECT is hook-enforced, never voluntary.
 1. Run `integrate-audit-loop.prompt.md` at the parent scope — installs the
    AUDIT-LOOP protocol block, INDEX/LIBRARY, and `AUDIT-STATE.json` (the
    hash ledger that makes passes incremental and idempotent).
-2. Schedule `audit-loop.sh` (weekly cron, **propose-only mode**): it hashes
+2. Run `audit-loop.sh` weekly (**propose-only mode**) from the session hook
+   `kit/hooks/audit-loop-weekly-async.sh`, never cron (Decision 111): it hashes
    each child's LIBRARY, skips unchanged children, and writes proposed
    promotions to `audit-runs/<date>.proposal.md` — never directly to the
    shared store. This is the staging-buffer defense from the memory-poisoning
    literature.
 3. A human (later: the curator) reviews and applies proposals.
 
-Scheduling an audit loop on a specific machine (cron setup, config location)
-is machine-local ops — see [ONBOARDING.md](ONBOARDING.md) Part 1, not here.
+Installing the loop on a specific machine (the hook entry, the config) is
+machine-local ops — see [ONBOARDING.md](ONBOARDING.md) Part 1, not here.
 
 ### 4c. Cross-proliferating lessons between libraries (the promotion standard)
 

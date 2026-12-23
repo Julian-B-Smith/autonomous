@@ -95,6 +95,82 @@ class TestRepoName(unittest.TestCase):
             self.assertEqual(fe.repo_name(os.path.join(root, "not-a-repo")), "not-a-repo")
 
 
+class TestAuditLoopWeeklyHook(unittest.TestCase):
+    """The hook starts the audit loop detached, at most once a week, never on
+    an unconfigured machine, and stamps BEFORE launching so the nested
+    `claude -p` session's own SessionStart cannot recurse (Decision 111)."""
+    HOOK = os.path.join(HERE, "audit-loop-weekly-async.sh")
+
+    def setUp(self):
+        import time
+        self.d = tempfile.mkdtemp()
+        loop = os.path.join(self.d, "aut", "loops", "audit-loop")
+        os.makedirs(loop)
+        self.marker = os.path.join(self.d, "ran")
+        runner = os.path.join(loop, "audit-loop.sh")
+        with open(runner, "w") as fh:
+            fh.write("sleep 1\necho \"${CLAUDECODE-unset}\" > %s\n" % self.marker)
+        os.chmod(runner, 0o755)
+        self.config = os.path.join(loop, "audit-loop.config")
+        open(self.config, "w").write("")
+        self.state = os.path.join(self.d, "state")
+        self.env = dict(os.environ, AUTONOMOUS_HOME=os.path.join(self.d, "aut"),
+                        AKL_STATE_HOME=self.state, CLAUDECODE="1")
+        self.time = time
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def hook(self):
+        return subprocess.run(["bash", self.HOOK], env=self.env, capture_output=True, timeout=10)
+
+    def wait_marker(self):
+        for _ in range(40):
+            if os.path.exists(self.marker):
+                return True
+            self.time.sleep(0.1)
+        return False
+
+    def test_starts_detached_and_stamps_first(self):
+        t = self.time.time()
+        self.assertEqual(self.hook().returncode, 0)
+        self.assertLess(self.time.time() - t, 1.0)       # the session never waits
+        # The stamp exists while the run is still going: that is what stops
+        # the nested session's own hook from starting a second run.
+        self.assertTrue(os.path.isfile(os.path.join(self.state, "last-start")))
+        self.assertFalse(os.path.exists(self.marker))
+        self.assertTrue(self.wait_marker())
+        self.assertEqual(open(self.marker).read().strip(), "unset")   # CLAUDECODE dropped
+
+    def test_second_start_within_a_week_is_a_no_op(self):
+        self.hook()
+        self.assertTrue(self.wait_marker())
+        os.remove(self.marker)
+        self.hook()
+        self.time.sleep(1.5)
+        self.assertFalse(os.path.exists(self.marker))
+
+    def test_a_week_old_stamp_runs_again(self):
+        os.makedirs(self.state)
+        open(os.path.join(self.state, "last-start"), "w").write(
+            str(int(self.time.time()) - 8 * 86400))
+        self.hook()
+        self.assertTrue(self.wait_marker())
+
+    def test_corrupt_stamp_reads_as_never(self):
+        os.makedirs(self.state)
+        open(os.path.join(self.state, "last-start"), "w").write("garbage")
+        self.hook()
+        self.assertTrue(self.wait_marker())
+
+    def test_unconfigured_machine_never_runs(self):
+        os.remove(self.config)
+        self.assertEqual(self.hook().returncode, 0)
+        self.time.sleep(1.5)
+        self.assertFalse(os.path.exists(self.marker))
+        self.assertFalse(os.path.exists(os.path.join(self.state, "last-start")))
+
+
 class TestDistilleryDailyHook(unittest.TestCase):
     """The hook starts distillery's daily sweep detached and returns at once,
     and costs nothing on a day it already ran (Decision 101)."""

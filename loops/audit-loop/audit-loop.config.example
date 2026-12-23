@@ -12,5 +12,14 @@ export AKL_SCOPES="$HOME/projects/group-a $HOME/projects/group-b"
 # OPTIONAL — path to the claude CLI (default: first `claude` found on PATH).
 # export AKL_CLAUDE_BIN="$HOME/.local/bin/claude"
 
-# OPTIONAL — model id (default: claude-opus-4-8).
+# OPTIONAL — model id (default: claude-opus-4-8). Pin it explicitly here: the
+# doctrine's model-routing rule, and a retired default fails every run.
 # export AKL_MODEL="claude-opus-4-8"
+
+# OPTIONAL — where the run receipt goes (default: ~/.claude/fleet/audit-loop/receipt.json).
+# The session brief reads it via governor/loop_receipt.py; keep the two in step.
+# export AKL_RECEIPT="$HOME/.claude/fleet/audit-loop/receipt.json"
+
+# This file existing is what tells the weekly hook (kit/hooks/
+# audit-loop-weekly-async.sh) and the session brief that this machine runs the
+# loop. Schedule it with that hook, never cron (Decision 111).
