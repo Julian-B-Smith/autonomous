@@ -237,6 +237,58 @@ history; supersede with a new numbered entry.
     commit message that says the tip was rewritten; it was not, and this entry
     is the correction of record. Peers told the same thing have been corrected
     directly.
+111. **The audit loop leaves cron for a weekly session hook, and every run
+    leaves a receipt the session brief judges** (2026-12-23; found by the
+    horde lead session on 2026-12-18 during its visible-build audit; ruled on
+    by the human in this session; the PR is the human's gate; trace:
+    `traces/2026-12-23-audit-loop-cron.md`). The machine's only crontab line
+    ran `audit-loop.sh` weekly from 2026-07-08 and **never finished an
+    audit**: synthetic-worlds' `AUDIT-STATE.json` still reads
+    `last_audit: 2026-07-08` (the manual install) and it has no `audit-runs/`
+    folder. The first logged run was refused by macOS privacy protection
+    ("Operation not permitted"). Decision 58 then moved the script on
+    2026-08-18 and ONBOARDING was given the new path, but the live crontab
+    was machine-local and nobody re-read it, so later runs hit "No such
+    file". The log has 4 lines for about 20 Sundays and nothing after
+    2026-11-22. Decision 42 had ruled launchd out for exactly this reason on
+    2026-08-09, and the older crontab line was never brought under it. Three
+    more breaks were waiting behind the path: the canonical folder had no
+    `audit-loop.config` (no scopes), cron's PATH has no `claude`, and the
+    standalone CLI's sign-in had expired.
+    **Built:** (a) `audit-loop.sh` writes a JSON receipt from an EXIT trap,
+    so the early "misconfigured" exits leave one too. It defaults to
+    `~/.claude/fleet/audit-loop/receipt.json`, outside `~/Documents`, so a
+    blocked writer does not also lose its receipt. A propose-only scope
+    counts as done only if its proposal file exists, because exiting 0 with
+    nothing written is the shape this loop's whole history had. (b)
+    `governor/loop_receipt.py`: a pure judgement read by `session-brief.py`
+    in every session, since this is the human's install to fix (same reason
+    as the commands check). It reports a receipt over 8 days old, a failed
+    or misconfigured run, a run that audited nothing, and NO receipt on a
+    machine where the config exists. Absence is never health. The one silent
+    case is a machine that never installed the loop and never ran it. (c)
+    `kit/hooks/audit-loop-weekly-async.sh`: runs the loop detached at most
+    once every 7 days and stamps before launching, so the nested
+    `claude -p` session's own SessionStart cannot recurse. Tests:
+    `governor/test_loop_receipt.py` runs the real runner under `/bin/bash`
+    3.2 against a fake `claude`, and the hook tests are in
+    `test_oversight_hooks`. ONBOARDING, README §4b and INSTALL-GLOBAL §g no
+    longer install cron.
+    **Chosen over:** fixing the path and granting cron Full Disk Access.
+    That reverses the trade declined under Decision 42 and gives every cron
+    job the whole disk. Running it by hand was the other option, and it
+    keeps the same "nobody remembers" failure. **Cost:** the loop runs only
+    in weeks a session opens, and the receipt makes a lapse visible.
+    **Machine-local, done this session with the human's approval:** the
+    crontab line was removed (no crontab remains), and `audit-loop.config`
+    was written with the old scopes, an explicit CLI path, and
+    `AKL_MODEL=claude-opus-5-6` (the human's pick: latest Opus for a
+    judgment-bearing role, under the model-routing tenet). **Left to the
+    human:** add the hook entry to `~/.claude/settings.json` after merge;
+    sign the standalone CLI back in; update the CLI, since 2.1.258 does not
+    recognise `claude-opus-5-6`.
+    ruled-by: human (2026-12-23: session hook over cron+FDA or manual;
+    Opus 5.6 pin)
 110. **Harness pruning and change audit are filed as a proposal, and nothing
     is applied yet** (2026-12-15, the human's brief of 2026-12-12; the
     resident's review; filed on the human's "go for it", and the PR is the

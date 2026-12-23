@@ -48,12 +48,14 @@ The full orientation to layers/protocols/cycles: [README.md](README.md).
    git clone https://github.com/Julian-B-Smith/distillery.git ~/Documents/Claude/distillery
    git clone https://github.com/Julian-B-Smith/dispatch.git   ~/Documents/Claude/dispatch
    ```
-5. **Optional — the weekly audit-loop cron.** Copy
+5. **Optional — the weekly audit loop.** Copy
    `autonomous/loops/audit-loop/audit-loop.config.example` →
-   `audit-loop.config` (same dir, git-ignored, machine-local scopes), then:
-   ```
-   0 9 * * 0 $HOME/Documents/Claude/autonomous/loops/audit-loop/audit-loop.sh >> $HOME/Documents/Claude/audit-loop.cron.log 2>&1
-   ```
+   `audit-loop.config` (same dir, git-ignored, machine-local scopes), then
+   add `kit/hooks/audit-loop-weekly-async.sh` to the SessionStart hooks
+   (INSTALL-GLOBAL §g). It runs at most once a week from a session and leaves
+   a receipt the session brief checks. **Never cron or launchd** (Decision
+   111): macOS privacy protection denies them `~/Documents`, and the crontab
+   line this step used to install never finished an audit in five months.
    It is propose-only by design — it never mutates shared stores.
 6. **Verify:** start a fresh Claude Code session anywhere; ask what the
    doctrine says about the AI/deterministic boundary; confirm the answer
@@ -318,7 +320,7 @@ has been mapped.**
 ## Replication checklist (the short version)
 
 **Human, new machine:** clone autonomous → INSTALL-GLOBAL → clone
-agent-knowledge-loop → clone tracks (needs remotes) → optional cron →
+agent-knowledge-loop → clone tracks (needs remotes) → optional audit-loop hook →
 fresh-session doctrine check.
 
 **Agent, new repo:** README → ROADMAP → DECISIONS → CLAUDE.md → INDEX →

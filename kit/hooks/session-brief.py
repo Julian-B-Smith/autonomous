@@ -169,6 +169,21 @@ def main():
     except Exception:
         pass
 
+    # 4b. The weekly audit loop's receipt (Decision 111). Machine-wide like the
+    #     commands check above, and for the same reason: when it is wrong it is
+    #     the human's install to fix (the hook entry, the config), and a signal
+    #     shown only in one repo's sessions is how its crontab predecessor
+    #     failed for five months unseen. Silent when the last run is recent and
+    #     audited something.
+    try:
+        import loop_receipt
+        bad = loop_receipt.findings(loop_receipt.load(), today,
+                                    installed=os.path.isfile(loop_receipt.DEFAULT_CONFIG))
+        if bad:
+            bits.append("audit loop: " + "; ".join(bad))
+    except Exception:
+        pass
+
     # 4. Fleet roll-up: ONLY in the standards repo.
     if os.path.realpath(root) == os.path.realpath(AUT):
         st = os.path.join(AUT, "governor", "STATUS.md")

@@ -23,7 +23,7 @@ Lifecycle below.
 ## Run modes
 - **apply** (default, on-demand with a human present): perform all steps, writing
   to `LIBRARY.md` / `INDEX.md` / `AUDIT-STATE.json`.
-- **propose-only** (used by the weekly cron): do Steps 1–4's *analysis*, but do
+- **propose-only** (used by the weekly run): do Steps 1–4's *analysis*, but do
   **not** mutate `LIBRARY.md`, `INDEX.md`, or `AUDIT-STATE.json`. Instead write the
   proposed promotions/merges/demotions — each as a ready-to-paste entry with its
   origins, tier, and rationale — to `./audit-runs/<YYYY-MM-DD>.proposal.md`, then

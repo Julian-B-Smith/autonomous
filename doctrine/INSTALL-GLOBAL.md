@@ -128,7 +128,9 @@ it. Without it the sweep crashes after ~14s having written a partial STATUS.
 
 **g. Hooks and the session registry.** `~/.claude/settings.json` carries the
 kit's SessionStart hooks (`kit/hooks/session-brief.py` sync,
-`kit/hooks/fleet-sweep-async.sh` async, `kit/hooks/session-open.py` sync) and
+`kit/hooks/fleet-sweep-async.sh` async, `kit/hooks/session-open.py` sync,
+and on a machine that runs the audit loop `kit/hooks/audit-loop-weekly-async.sh`
+async, Decision 111) and
 its SessionEnd hook (`kit/hooks/session-close.py`) with absolute forward-slash
 paths — the last two open and close each session's registry record with no
 command to remember (O0, Decision 77) — and
